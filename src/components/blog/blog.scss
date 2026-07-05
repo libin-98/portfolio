@@ -1,0 +1,95 @@
+@use 'variables' as *;
+@use 'mixin' as *;
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.blog-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .blog-image {
+    height: 200px;
+    width: 100%;
+    @include flex-center;
+    font-size: 64px;
+    position: relative;
+    color: $text-white;
+
+    .category-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: $text-white;
+      font-size: $font-xs;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  .blog-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: $font-sm;
+      color: $text-light;
+      margin-bottom: 12px;
+
+      .dot {
+        font-size: $font-xs;
+      }
+    }
+
+    h3 {
+      font-size: $font-lg;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      font-weight: 600;
+
+      a {
+        color: $text-dark;
+        &:hover {
+          color: $primary;
+        }
+      }
+    }
+
+    p {
+      font-size: $font-sm;
+      color: $text-muted;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      flex-grow: 1;
+      @include truncate(3);
+    }
+
+    .read-more {
+      font-size: $font-sm;
+      font-weight: 600;
+      color: $primary;
+      margin-top: auto;
+      align-self: flex-start;
+      @include transition-ease(transform);
+
+      &:hover {
+        transform: translateX(4px);
+      }
+    }
+  }
+}

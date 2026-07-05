@@ -1,0 +1,111 @@
+<section class="contact-section section-padding" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2>Get In Touch</h2>
+      <p>Have a project in mind or want to talk about design? Let's connect and build something great together.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <div class="info-card">
+          <h3>Contact Information</h3>
+          <p class="info-desc">Feel free to reach out via email, phone, or any of the social platforms below.</p>
+          
+          <div class="info-items">
+            <div class="info-item">
+              <span class="info-icon">✉️</span>
+              <div class="info-text">
+                <span class="label">Email Me</span>
+                <a [href]="'mailto:' + contactInfo.email" class="value">{{ contactInfo.email }}</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">📞</span>
+              <div class="info-text">
+                <span class="label">Call Me</span>
+                <a [href]="'tel:' + contactInfo.phone" class="value">{{ contactInfo.phone }}</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">📍</span>
+              <div class="info-text">
+                <span class="label">Location</span>
+                <span class="value">{{ contactInfo.location }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <h4>Follow Me</h4>
+            <div class="social-icons">
+              @for (social of contactInfo.socials; track social.name) {
+                <a [href]="social.link" class="social-icon" [title]="social.name">
+                  {{ social.icon }}
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-container card">
+        <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                class="form-control" 
+                placeholder="Michael Jordan" 
+                required 
+                [(ngModel)]="formData.name">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-control" 
+                placeholder="michael@example.com" 
+                required 
+                [(ngModel)]="formData.email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input 
+              type="text" 
+              id="subject" 
+              name="subject" 
+              class="form-control" 
+              placeholder="Project Consultation" 
+              required 
+              [(ngModel)]="formData.subject">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              class="form-control" 
+              placeholder="Tell me about your project details..." 
+              required 
+              [(ngModel)]="formData.message"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" [disabled]="!contactForm.valid">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

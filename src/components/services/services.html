@@ -1,0 +1,21 @@
+<section class="services-section section-padding" id="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>Services</h2>
+      <p>I offer specialized services to help build your brand, design digital interfaces, and develop high-performance web products.</p>
+    </div>
+    
+    <div class="services-grid">
+      @for (service of services; track service.title) {
+        <div class="service-card card">
+          <div class="icon-box {{ service.colorClass }}">
+            <span class="icon">{{ service.icon }}</span>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <a href="#contact" class="learn-more">Get Started →</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

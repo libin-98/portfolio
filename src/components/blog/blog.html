@@ -1,0 +1,29 @@
+<section class="blog-section section-padding" id="blog">
+  <div class="container">
+    <div class="section-header">
+      <h2>Latest Blog</h2>
+      <p>Insights, tutorials, and thoughts on design, coding, and productivity in the web industry.</p>
+    </div>
+
+    <div class="blog-grid">
+      @for (post of posts; track post.title) {
+        <article class="blog-card card">
+          <div class="blog-image" [style.background]="post.bgGrad">
+            <span class="icon-illustration">{{ post.image }}</span>
+            <span class="category-badge">{{ post.category }}</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="date">{{ post.date }}</span>
+              <span class="dot">•</span>
+              <span class="read-time">{{ post.readTime }}</span>
+            </div>
+            <h3><a href="#">{{ post.title }}</a></h3>
+            <p>{{ post.excerpt }}</p>
+            <a href="#" class="read-more">Read Full Article →</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

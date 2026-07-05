@@ -1,0 +1,111 @@
+@use 'variables' as *;
+@use 'mixin' as *;
+
+.hero-section {
+  padding: 100px 0;
+  min-height: calc(100vh - 80px);
+  @include flex-center;
+  overflow: hidden;
+
+  @include tablet {
+    padding: 60px 0;
+  }
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+
+  @include desktop {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 60px;
+  }
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  @include desktop {
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: $font-6xl;
+    font-weight: 800;
+    color: $text-dark;
+    line-height: 1.1;
+    margin-bottom: 20px;
+
+    @include tablet {
+      font-size: $font-4xl;
+    }
+  }
+
+  .hero-subtitle {
+    font-size: $font-2xl;
+    color: $text-muted;
+    font-weight: 500;
+    margin-bottom: 36px;
+    max-width: 450px;
+
+    @include tablet {
+      font-size: $font-lg;
+    }
+  }
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .blob-wrapper {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    @include flex-center;
+
+    @include tablet {
+      width: 320px;
+      height: 320px;
+    }
+  }
+
+  .blob-bg {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    background-color: $bg-blob;
+    z-index: 1;
+    @include blob-background;
+  }
+
+  .profile-img {
+    position: relative;
+    z-index: 2;
+    width: 80%;
+    height: 80%;
+    object-fit: cover;
+    border-radius: 50% 50% 40% 40% / 50% 50% 50% 50%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    background-color: $bg-main;
+    border: 6px solid $bg-main;
+    animation: profile-bounce 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes profile-bounce {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}

@@ -1,0 +1,127 @@
+@use 'variables' as *;
+@use 'mixin' as *;
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: 80px;
+  align-items: center;
+
+  @include desktop {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+}
+
+.about-visual {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 200px;
+
+  @include desktop {
+    justify-content: center;
+  }
+
+  .about-title {
+    font-size: $font-5xl;
+    font-weight: 800;
+    color: $text-dark;
+    position: relative;
+    padding-bottom: 20px;
+    z-index: 2;
+
+    @include tablet {
+      font-size: $font-4xl;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100px;
+      height: 4px;
+      background-color: $primary;
+      border-radius: 2px;
+
+      @include desktop {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  .circles-overlay {
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: 260px;
+    z-index: 1;
+    opacity: 0.45;
+
+    @include desktop {
+      left: 50%;
+    }
+  }
+
+  .geometric-svg {
+    width: 100%;
+    height: 100%;
+
+    circle {
+      stroke-width: 1.5;
+    }
+
+    .circle-dashed {
+      stroke: $primary;
+      stroke-dasharray: 6 6;
+      fill: none;
+    }
+
+    .circle-dotted {
+      stroke: $primary;
+      stroke-dasharray: 2 4;
+      fill: none;
+    }
+
+    .circle-solid {
+      stroke: none;
+      fill: rgba($primary, 0.08);
+    }
+  }
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  @include desktop {
+    align-items: center;
+  }
+
+  .lead-text {
+    font-size: $font-lg;
+    color: $text-muted;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .body-text {
+    font-size: $font-base;
+    color: $text-muted;
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+
+  .about-actions {
+    display: flex;
+    gap: 16px;
+  }
+}
